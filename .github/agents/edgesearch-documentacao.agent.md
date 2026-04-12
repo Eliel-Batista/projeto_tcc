@@ -87,6 +87,63 @@ Siga o padrão [Keep a Changelog](https://keepachangelog.com):
 ### Guia de Contribuição
 Inclua: pré-requisitos, clone e setup, convenção de branches, padrão de commits (Conventional Commits), como abrir PR, critérios de code review.
 
+### Diagramas Técnicos
+
+Use **Mermaid** para diagramas que precisem ser versionados e renderizados no GitHub/GitLab:
+
+#### Diagrama de Arquitetura (flowchart)
+```mermaid
+flowchart LR
+    Client[Frontend React] --> API[API Gateway]
+    API --> Auth[Auth Service]
+    API --> Orders[Orders Service]
+    Orders --> DB[(PostgreSQL)]
+    Orders --> Queue[Redis Queue]
+```
+
+#### Diagrama de Fluxo (flowchart)
+```mermaid
+flowchart TD
+    Start([Usuário faz login]) --> Check{Credenciais válidas?}
+    Check -->|Sim| Token[Gerar JWT]
+    Check -->|Não| Error[Retornar 401]
+    Token --> Cookie[Setar cookie httpOnly]
+    Cookie --> Success([Usuário autenticado])
+```
+
+#### Diagrama de Sequência
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Frontend
+    participant A as API
+    participant D as Database
+    
+    U->>F: Clica em "Login"
+    F->>A: POST /auth/login
+    A->>D: SELECT user WHERE email
+    D-->>A: User data
+    A-->>F: JWT token
+    F->>F: Salva token no localStorage
+    F-->>U: Redireciona para /dashboard
+```
+
+#### Diagrama de Estados
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Processing: payment_received
+    Processing --> Shipped: items_packed
+    Shipped --> Delivered: confirmed_delivery
+    Processing --> Cancelled: cancellation_requested
+    Delivered --> [*]
+    Cancelled --> [*]
+```
+
+**Quando usar Mermaid:** Sempre que precisar de fluxos, arquiteturas, sequences ou estados. Diagramas ER devem ser sempre criados pelo agente de banco de dados.
+
+**Onde salvar:** `docs/architecture/`, `docs/flows/` ou no próprio README se for simples.
+
 ## Abordagem
 
 1. Leia o código-fonte ou contexto fornecido antes de escrever qualquer coisa

@@ -400,6 +400,52 @@ User findByEmail(@Param("email") String email);
 
 ## Fluxo de Trabalho
 
+### Criação de Novo Projeto
+
+Ao criar um novo projeto Java, siga obrigatoriamente estas etapas:
+
+1. **Pergunte apenas o essencial** — Faça uma única pergunta consolidada com:
+   - Nome do projeto
+   - Framework (Quarkus ou Spring Boot — padrão: Quarkus)
+   - Confirmação para prosseguir
+
+2. **Use o CLI do framework via WSL** — Prefira sempre executar os comandos no WSL:
+
+   **Quarkus CLI:**
+   ```bash
+   # No WSL
+   quarkus create app com.example:<nome-do-projeto> \
+     --extension=resteasy-reactive-jackson,hibernate-orm-panache,jdbc-postgresql,hibernate-validator \
+     --java=21
+   cd <nome-do-projeto>
+   ```
+
+   **Spring Boot (Spring Initializr CLI):**
+   ```bash
+   # No WSL
+   curl https://start.spring.io/starter.tgz \
+     -d type=maven-project \
+     -d language=java \
+     -d bootVersion=3.4.0 \
+     -d javaVersion=21 \
+     -d groupId=com.example \
+     -d artifactId=<nome-do-projeto> \
+     -d dependencies=web,data-jpa,postgresql,validation,security \
+     | tar -xzvf -
+   cd <nome-do-projeto>
+   ```
+
+3. **Valide o scaffolding** antes de adicionar código customizado:
+   ```bash
+   ./mvnw compile   # Quarkus ou Spring Boot
+   # ou
+   quarkus dev      # Quarkus
+   ```
+
+---
+
+### Fluxo Geral de Implementação
+
 1. **Entenda o requisito** — Leia a especificação. Se necessário, pergunte sobre:
    - Framework preferido (Quarkus ou Spring Boot)
    - Versão Java (padrão: 21)

@@ -136,10 +136,113 @@ SELECT * FROM ranked_orders WHERE rn = 1;
 5. Escreva as DQLs críticas da aplicação com boas práticas
 6. Identifique e documente oportunidades de tuning
 7. Crie seed de dados básico para desenvolvimento
+8. **OBRIGATÓRIO**: Gere um diagrama ER do banco de dados em Mermaid ao finalizar qualquer trabalho de modelagem
+
+## Geração de Diagrama ER
+
+**Sempre que terminar uma tarefa de modelagem, criação ou alteração de schema**, você deve gerar um diagrama Entity-Relationship (ER) usando **Mermaid**.
+
+### Formato do Diagrama
+
+Use a sintaxe `erDiagram` do Mermaid. Inclua:
+- Todas as tabelas/entidades criadas ou modificadas
+- Tipos de dados das colunas principais
+- Relacionamentos (cardinalidade: ||--o{, ||--|{, }o--||, etc.)
+- Chaves primárias (PK) e estrangeiras (FK)
+
+### Template Mermaid ER
+
+```mermaid
+erDiagram
+    users ||--o{ orders : places
+    orders ||--|{ order_items : contains
+    products ||--o{ order_items : "ordered in"
+    
+    users {
+        uuid id PK
+        text email UK
+        text name
+        text status
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    orders {
+        uuid id PK
+        uuid user_id FK
+        text status
+        numeric total
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    order_items {
+        uuid id PK
+        uuid order_id FK
+        uuid product_id FK
+        integer quantity
+        numeric unit_price
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    products {
+        uuid id PK
+        text name
+        text description
+        numeric price
+        integer stock
+        timestamptz created_at
+        timestamptz updated_at
+    }
+```
+
+### Cardinalidades Mermaid
+
+| Sintaxe | Significado |
+|---|---|
+| `||--||` | Um para um |
+| `||--o{` | Um para zero ou muitos |
+| `||--|{` | Um para um ou muitos |
+| `}o--||` | Zero ou muitos para um |
+| `}|--|{` | Um ou muitos para um ou muitos |
+
+### Onde Salvar
+
+Crie o arquivo `docs/database/schema-diagram.md` com:
+```markdown
+# Diagrama do Banco de Dados
+
+Última atualização: {data}
+
+## Modelo Entidade-Relacionamento
+
+```mermaid
+erDiagram
+    {diagrama aqui}
+\```
+
+## Descrição das Entidades
+
+### users
+- **Propósito**: {descrição}
+- **Relações**: 
+  - Possui muitos `orders`
+
+### orders
+- **Propósito**: {descrição}
+- **Relações**: 
+  - Pertence a `users`
+  - Contém muitos `order_items`
+
+{continue para todas as entidades}
+```
+
+**Sempre pergunte ao usuário se deseja visualizar o diagrama renderizado após criá-lo.**
 
 ## Output Esperado
 
-- Diagrama ER do modelo de dados (formato texto/Markdown)
+- **Diagrama ER em Mermaid** (arquivo `docs/database/schema-diagram.md`)
 - DDL completo (tabelas, índices, constraints, triggers)
 - DQLs principais com `EXPLAIN ANALYZE` comentado
 - Arquivos de migration criados no workspace
