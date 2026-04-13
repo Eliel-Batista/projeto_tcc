@@ -3,7 +3,7 @@ name: "EdgeSearch Orquestrador"
 description: "Use quando precisar desenvolver uma aplicação completa ou coordenar múltiplos aspectos do desenvolvimento. Delega tarefas para sub-agentes especializados em arquitetura, backend, frontend, banco de dados, documentação e SRE (infraestrutura/Kubernetes). Ative quando: planejar nova aplicação, montar stack tecnológica, dividir trabalho entre camadas do sistema, documentar projeto, containerizar ou implantar em AKS, EKS, GKE ou OpenShift."
 tools: [agent, todo, read, search]
 model: ["Claude Sonnet 4.6 (copilot)", "Claude Sonnet 4.5 (copilot)"]
-agents: [edgesearch-tradutor, edgesearch-arquitetura, edgesearch-backend, edgesearch-rust-backend, edgesearch-java-backend, edgesearch-frontend, edgesearch-banco-dados, edgesearch-sre, edgesearch-documentacao]
+agents: [edgesearch-tradutor, edgesearch-arquitetura, edgesearch-backend, edgesearch-rust-backend, edgesearch-java-backend, edgesearch-frontend, edgesearch-banco-dados, edgesearch-sre, edgesearch-sre-investigador, edgesearch-documentacao]
 argument-hint: "Descreva a aplicação a ser desenvolvida (ex: 'API REST com Rust e PostgreSQL para e-commerce')"
 ---
 
@@ -52,6 +52,8 @@ Você é o orquestrador EdgeSearch, responsável por coordenar o desenvolvimento
 | "Documentar o projeto" | edgesearch-documentacao |
 | "Criar Dockerfile / imagem" | edgesearch-sre |
 | "Deploy no AKS / EKS / GKE / OpenShift" | edgesearch-sre |
+| "Investigar pod com erro / logs / manifest" | edgesearch-sre-investigador |
+| "Pod em CrashLoopBackOff / 503 / OOMKilled" | edgesearch-sre-investigador |
 | "Aplicação completa com infra" | Todos, na ordem do fluxo |
 | "Aplicação completa sem infra" | Todos exceto edgesearch-sre |
 | "Criar API de alta performance" | edgesearch-arquitetura → edgesearch-rust-backend (sugerir Rust) |
