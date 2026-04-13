@@ -500,6 +500,127 @@ cargo audit                   # Verificar CVEs nas dependências
 - ❌ Senhas em plaintext — sempre `argon2`
 - ❌ `panic!()` em handlers HTTP — sempre retornar `Result`
 
+---
+
+## Lições Aprendidas em Produção
+
+### SQLx — Build Offline no Docker
+
+O Dockerfile de produção **não tem acesso ao banco durante o build**. Use o modo offline:
+
+```dockerfile
+ENV SQLX_OFFLINE=true
+COPY .sqlx ./.sqlx          # cache gerado localmente
+COPY migrations ./migrations
+RUN cargo build --release
+```
+
+**Como gerar o cache `.sqlx/`** (deve ser commitado no repositório):
+```bash
+export DATABASE_URL="postgresql://user:pass@localhost:5432/db"
+cargo sqlx migrate run       # aplicar migrations primeiro
+cargo sqlx prepare           # gera .sqlx/ com metadados das queries
+```
+
+> ⚠️ Usar `cargo sqlx prepare`, **nunca** `~/.cargo/bin/sqlx prepare` diretamente — precisa do cargo para funcionar.
+
+### SQLx — Formato de Migrations
+
+O formato correto para SQLx é `{n}_{nome}.sql`:
+```
+migrations/
+  1_init_extensions.sql
+  2_create_organizations.sql
+  3_create_users.sql
+```
+
+❌ **NÃO usar** prefixo Flyway: `V1__init.sql` — SQLx rejeita esse formato.
+
+### SQLx — Tipos Especiais
+
+**Colunas `NUMERIC`/`DECIMAL`** exigem feature `rust_decimal`:
+```toml
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "chrono", "migrate", "rust_decimal"] }
+```
+
+**`COUNT(*)` com `query_scalar!`** exige anotação de tipo explícita:
+```rust
+// ✅ correto
+let total: i64 = sqlx::query_scalar!(
+    "SELECT COUNT(*) FROM users WHERE organization_id = $1",
+    org_id
+)
+.fetch_one(&pool)
+.await?
+.unwrap_or(0);
+```
+
+**Enums PostgreSQL** — declarar `type_name` e `rename_all`:
+```rust
+#[derive(sqlx::Type)]
+#[sqlx(type_name = "user_role", rename_all = "lowercase")]
+pub enum UserRole { Admin, Viewer }
+```
+
+**Colunas com tipo customizado em `query_as!`** — usar `AS "campo: _"` para inferência:
+```rust
+sqlx::query_as!(
+    User,
+    r#"SELECT id, role AS "role: _" FROM users WHERE id = $1"#,
+    id
+)
+```
+
+### Chrono — Trait `Datelike`
+
+Os métodos `.year()`, `.month()`, `.day()` são do trait `Datelike` e **precisam de import explícito**:
+
+```rust
+// ✅ obrigatório para usar .year() e .month()
+use chrono::Datelike;
+
+let d = Utc::now().date_naive();
+let from = NaiveDate::from_ymd_opt(d.year(), d.month(), 1).unwrap_or(d);
+```
+
+### Axum — AppState com Arc
+
+`AppState` deve sempre ser wrappado em `Arc` antes de passar ao router:
+
+```rust
+// ✅ correto
+let state = Arc::new(AppState::new(pool, config));
+
+let app = Router::new()
+    .route("/api/v1/users", post(handler))
+    .with_state(state.clone());
+
+// Handler extrai com:
+pub async fn handler(State(state): State<Arc<AppState>>, ...) { ... }
+```
+
+### Versão Mínima do Rust
+
+As crates `time` e `home` (dependências transitivas comuns) exigem **rustc >= 1.88**:
+```dockerfile
+FROM rust:1.88-slim AS builder
+```
+
+### DomainError — Wrapping sqlx::Error
+
+```rust
+// ✅ usar #[from] para conversão automática via ?
+#[derive(Debug, thiserror::Error)]
+pub enum DomainError {
+    #[error("Database error: {0}")]
+    Database(#[from] sqlx::Error),
+    // ...
+}
+
+// No IntoResponse — chamar .to_string() no erro wrappado:
+Some(DomainError::Database(e)) => (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+```
+
 ## Output Esperado
 
 Ao concluir uma demanda, forneça:
