@@ -396,6 +396,7 @@ O pipeline gerado cobrirá:
 | Gerar manifests Kubernetes | `scaffold-k8s` |
 | Diagnosticar problemas no cluster | `k8s-troubleshoot` |
 | Criar pipeline CI/CD | `pipeline-cicd` |
+| Conectar a servidor remoto via SSH (chave ou senha) | `ssh-connect` |
 
 ---
 
