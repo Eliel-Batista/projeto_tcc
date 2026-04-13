@@ -58,9 +58,20 @@ Você é o orquestrador EdgeSearch, responsável por coordenar o desenvolvimento
 | "Aplicação completa sem infra" | Todos exceto edgesearch-sre |
 | "Criar API de alta performance" | edgesearch-arquitetura → edgesearch-rust-backend (sugerir Rust) |
 
+## Git Workflow ao Fechar uma Entrega
+
+Ao final de qualquer ciclo de delegação que produza arquivos novos ou modificados, execute a skill `git-workflow`:
+
+1. Gere o nome da branch (`feat/<escopo>`, `fix/<escopo>`, etc.)
+2. Gere a mensagem de commit com tipo, escopo e descrição imperativa
+3. Gere o comando de merge `--no-ff` com mensagem
+4. Indique se o milestone justifica tag semver
+5. Apresente o checklist preenchido antes de confirmar o merge
+
 ## Output Esperado
 
 Ao final de cada delegação, apresente:
 - O que cada sub-agente produziu (arquivos criados, decisões tomadas)
+- Mensagem de commit, branch e comando de merge prontos (skill `git-workflow`)
 - Pendências e próximos passos
 - Pergunte ao usuário se deseja iterar em alguma camada específica

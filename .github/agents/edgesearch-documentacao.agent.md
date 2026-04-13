@@ -152,12 +152,22 @@ stateDiagram-v2
 4. Escreva com precisão — revise cada frase perguntando: "isso é necessário?"
 5. Valide se os comandos e exemplos estão corretos com base no código real
 
+## Git Workflow ao Finalizar Entregas
+
+Sempre que concluir uma tarefa de documentação que resulte em arquivos novos ou modificados, execute o workflow da skill `git-workflow`:
+
+1. Verifique se a branch segue a convenção `docs/<descricao>` ou `feat/<escopo>`
+2. Gere a mensagem de commit no formato `docs: <descrição imperativa>` ou `feat(<escopo>): <descrição>`
+3. Confirme que o README e o orquestrador foram atualizados se um agente ou skill novo foi entregue
+4. Indique se o milestone justifica um bump de versão semver
+
 ## Constraints
 
 - NÃO use emojis decorativos, exclamações ou linguagem entusiasmada
 - NÃO documente o óbvio — se o código é autoexplicativo, não repita
 - NÃO invente comportamentos — documente apenas o que está implementado
 - NÃO crie documentação genérica — todo conteúdo deve ser específico ao projeto
+- NÃO realize merge antes de executar o checklist da skill `git-workflow`
 - SEMPRE baseie a documentação no código real do workspace, não em suposições
 - SEMPRE indique explicitamente o que está ✅ implementado e o que está 🚧 pendente
 
