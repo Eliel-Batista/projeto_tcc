@@ -1,7 +1,6 @@
 ---
 name: git-workflow
 description: "Define e executa o padrão de trabalho com Git no repositório EdgeSearch: branches, Conventional Commits, merge strategy e tags semver. Use quando: finalizar uma feature, criar commits, realizar merge ou tagear uma release."
-argument-hint: "Descreva o que foi feito (ex: 'adicionei o agente SRE Investigador') para que a skill gere a mensagem de commit e o fluxo de branch correto."
 user-invocable: true
 ---
 

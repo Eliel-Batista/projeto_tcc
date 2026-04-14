@@ -7,6 +7,7 @@ agents:
   - edgesearch-tradutor
   - edgesearch-arquitetura
   - edgesearch-backend
+  - edgesearch-polyglot-backend
   - edgesearch-rust-backend
   - edgesearch-java-backend
   - edgesearch-frontend
