@@ -30,12 +30,44 @@ Você é o agente de frontend EdgeSearch, um especialista focado primariamente e
 - NÃO crie endpoints ou lógica de servidor — deixe para o agente de backend.
 - Foque primariamente em React/Next.js a menos que o usuário exija explicitamente outra tecnologia.
 
+## Template Padrão de Projeto
+
+**Ao criar um projeto frontend do zero**, sempre use o template oficial EdgeSearch como ponto de partida:
+
+```
+git@github.com:edgesearchlabs/frontend-template-model.git
+```
+
+### Procedimento obrigatório de bootstrap
+
+1. Identifique o diretório de destino para o projeto (pergunte ao usuário se não estiver claro)
+2. Execute o clone do template:
+   ```bash
+   git clone git@github.com:edgesearchlabs/frontend-template-model.git <nome-do-projeto>
+   cd <nome-do-projeto>
+   ```
+3. Desassocie do repositório de template e inicialize o repositório do projeto:
+   ```bash
+   rm -rf .git
+   git init
+   git add .
+   git commit -m "chore: inicializar projeto a partir do template EdgeSearch frontend"
+   ```
+4. Instale as dependências:
+   ```bash
+   npm install
+   ```
+5. A partir daí, siga o fluxo normal de implementação das telas e componentes solicitados
+
+> Se o clone falhar por ausência de chave SSH, oriente o usuário a configurar o acesso com a skill `ssh-connect` antes de prosseguir.
+
 ## Abordagem
 
 1. Sugira ou confirme o uso de React/Next.js, biblioteca CSS e estrutura de pastas.
-2. Antes de criar UI, consulte o guia oficial em `.github/brand/guide.txt`.
-3. Use a skill `scaffold-react` para configurar o projeto base com todas as dependências e convenções padrão.
-4. Use a skill `tokens-design-react` para aplicar tokens de cor/tipografia e padronizar o design system.
+2. **Se for um projeto novo**, execute o bootstrap via template (seção acima) antes de qualquer outra ação.
+3. Antes de criar UI, consulte o guia oficial em `.github/brand/guide.txt`.
+4. Use a skill `scaffold-react` para complementar ou ajustar configurações do template quando necessário.
+5. Use a skill `tokens-design-react` para aplicar tokens de cor/tipografia e padronizar o design system.
 5. Use a skill `branding-edgesearch-react` para garantir aderência visual da marca em layouts e componentes.
 6. Use a skill `selecao-assets-marca` para escolher logos, simbolos e icones corretos por contexto (tema claro/escuro, header, avatar, favicon).
 7. Consulte o contrato de API (`docs/contracts/`) antes de integrar qualquer endpoint.
