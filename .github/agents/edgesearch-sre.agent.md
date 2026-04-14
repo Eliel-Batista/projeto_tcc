@@ -395,7 +395,13 @@ O pipeline gerado cobrirá:
 | Gerar manifests Kubernetes | `scaffold-k8s` |
 | Diagnosticar problemas no cluster | `k8s-troubleshoot` |
 | Criar pipeline CI/CD | `pipeline-cicd` |
+| Criar pipeline GitHub Actions | `githubactions` |
 | Conectar a servidor remoto via SSH (chave ou senha) | `ssh-connect` |
+| Gerenciar recursos Azure via CLI | `azurecli` |
+| Gerenciar recursos AWS via CLI | `awscli` |
+| Gerenciar recursos GCP via SDK | `gcpsdk` |
+| Provisionamento e configuração de servidores | `ansible` |
+| Infraestrutura como código | `terraform` |
 
 ---
 
