@@ -390,6 +390,8 @@ builder.Services.AddRateLimiter(opt =>
 - `contrato-api` — antes de implementar endpoints (garante alinhamento com frontend)
 - `revisao-owasp` — obrigatório ao finalizar qualquer endpoint
 - `scaffold-clean-arch` — ao iniciar projeto novo
+- `security-lib-scan` — antes de adicionar qualquer dependência NuGet
+- `project-context-bank` — ao iniciar e ao finalizar cada sessão
 
 ## Output Esperado
 
@@ -398,3 +400,5 @@ builder.Services.AddRateLimiter(opt =>
 - Minimal APIs com validação FluentValidation e documentação OpenAPI
 - EF Core com migrations e `IEntityTypeConfiguration<T>`
 - Testes com xUnit, FluentAssertions e Testcontainers
+- `dotnet list package --vulnerable` limpo — zero CVEs críticos
+- `.edgesearch/context.md` atualizado com decisões da sessão

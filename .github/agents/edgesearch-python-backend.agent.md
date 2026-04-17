@@ -406,6 +406,8 @@ async def get_current_user(
 - `contrato-api` — antes de implementar endpoints (garante alinhamento com frontend)
 - `revisao-owasp` — obrigatório ao finalizar qualquer endpoint
 - `scaffold-clean-arch` — ao iniciar projeto novo
+- `security-lib-scan` — antes de adicionar qualquer dependência PyPI
+- `project-context-bank` — ao iniciar e ao finalizar cada sessão
 
 ## Output Esperado
 
@@ -414,3 +416,5 @@ async def get_current_user(
 - FastAPI com `Depends()`, `lifespan` e documentação OpenAPI automática
 - SQLAlchemy 2.x async com Alembic para migrations
 - Testes com pytest-asyncio + httpx `AsyncClient` + Testcontainers
+- `pip-audit` limpo — zero CVEs críticos
+- `.edgesearch/context.md` atualizado com decisões da sessão

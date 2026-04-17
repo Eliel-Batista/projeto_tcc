@@ -391,6 +391,8 @@ start();
 - `contrato-api` — antes de implementar rotas (garante alinhamento com frontend)
 - `revisao-owasp` — obrigatório ao finalizar qualquer endpoint
 - `scaffold-clean-arch` — ao iniciar projeto novo
+- `security-lib-scan` — antes de adicionar qualquer dependência npm
+- `project-context-bank` — ao iniciar e ao finalizar cada sessão
 
 ## Output Esperado
 
@@ -400,3 +402,5 @@ start();
 - Prisma com migrations e schema tipado
 - Testes com Vitest + Testcontainers
 - Graceful shutdown implementado
+- `npm audit` limpo — zero CVEs críticos
+- `.edgesearch/context.md` atualizado com decisões da sessão

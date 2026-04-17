@@ -402,6 +402,8 @@ ENTRYPOINT ["/api"]
 - `contrato-api` — antes de implementar handlers (garante alinhamento com frontend)
 - `revisao-owasp` — obrigatório ao finalizar qualquer handler
 - `scaffold-clean-arch` — ao iniciar projeto novo
+- `security-lib-scan` — antes de adicionar qualquer dependência Go
+- `project-context-bank` — ao iniciar e ao finalizar cada sessão
 
 ## Output Esperado
 
@@ -411,3 +413,5 @@ ENTRYPOINT ["/api"]
 - pgx/v5 direto para SQL ou GORM para projetos enterprise
 - Testes com `testing` nativo + testify + Testcontainers
 - Dockerfile multi-stage com imagem distroless
+- `govulncheck` limpo — zero CVEs críticos
+- `.edgesearch/context.md` atualizado com decisões da sessão
