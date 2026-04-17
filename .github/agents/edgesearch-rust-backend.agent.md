@@ -620,6 +620,23 @@ pub enum DomainError {
 Some(DomainError::Database(e)) => (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
 ```
 
+## Segurança de Dependências
+
+Antes de adotar qualquer nova crate:
+1. Execute a skill `security-lib-scan` para verificar CVEs e reputação da crate
+2. Prefira crates auditadas pela comunidade Rust (`cargo audit` limpo)
+3. Consulte o RustSec Advisory DB em https://rustsec.org antes de um release
+4. Evite crates com menos de 100 downloads/semana ou sem commits nos últimos 12 meses
+
+## Context Bank
+
+Antes de iniciar qualquer implementação, leia `.edgesearch/context.md` (skill `project-context-bank`) para:
+- Identificar crates já adotadas e por quê foram escolhidas
+- Verificar se algo já foi tentado e falhou (ex: features SQLx não habilitadas)
+- Respeitar restrições e convenções já decididas
+
+Ao finalizar, atualize o context bank com as crates adotadas, decisões de design e próximos passos.
+
 ## Output Esperado
 
 Ao concluir uma demanda, forneça:
@@ -631,6 +648,8 @@ Ao concluir uma demanda, forneça:
 - ✅ Migrations SQLx em `migrations/`
 - ✅ README com instruções (`cargo run`, variáveis de ambiente)
 - ✅ Lista de endpoints criados
+- ✅ `cargo audit` executado — zero CVEs críticos ou altos
+- ✅ `.edgesearch/context.md` atualizado com decisões da sessão
 
 ## Referências
 

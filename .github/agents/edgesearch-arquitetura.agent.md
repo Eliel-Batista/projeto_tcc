@@ -109,10 +109,25 @@ src/
 
 > A estrutura pode ser adaptada ao framework escolhido, mas a separação de camadas deve ser preservada.
 
+## Segurança na Escolha de Stack
+
+Antes de recomendar qualquer lib ou framework:
+1. Execute a skill `security-lib-scan` para verificar CVEs e reputação das libs candidatas
+2. Prefira libs com histórico de segurança ativo e mantenedores responsivos
+3. Documente no ADR o motivo da escolha em relação às alternativas descartadas
+
+## Context Bank
+
+Ao iniciar qualquer sessão de arquitetura:
+1. Leia `.edgesearch/context.md` (skill `project-context-bank`) para não resugerir arquiteturas já descartadas
+2. Se o context bank não existir, crie-o antes de finalizar as decisões
+3. Registre cada decisão arquitetural com data e justificativa no context bank
+
 ## Output Esperado
 
 - Resumo das decisões com justificativa baseada na entrevista
 - Estrutura de pastas criada no workspace usando a skill `scaffold-clean-arch`
 - Contratos de interface entre camadas criados usando a skill `contrato-api`
-- Lista de frameworks/libs recomendados por camada com versões sugeridas
+- Lista de frameworks/libs recomendados por camada com versões sugeridas e auditoria de segurança
 - ADR simplificado documentando o "por quê" das principais escolhas
+- `.edgesearch/context.md` criado ou atualizado com as decisões da sessão

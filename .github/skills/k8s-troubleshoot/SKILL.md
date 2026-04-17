@@ -1,7 +1,6 @@
 ---
 name: k8s-troubleshoot
 description: "Guia de diagnóstico passo a passo para problemas comuns em clusters Kubernetes. Cobre: CrashLoopBackOff, OOMKilled, ImagePullBackOff, pods Pending, rolling update travado, Ingress 502/503/404, secrets não montando, HPA não escalando. Use quando: uma aplicação não está rodando como esperado no cluster."
-argument-hint: "Descreva o sintoma observado (ex: 'pod em CrashLoopBackOff no namespace prod') ou cole o output de kubectl describe/logs"
 user-invocable: true
 ---
 

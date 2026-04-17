@@ -1,7 +1,6 @@
 ---
 name: ssh-connect
 description: "Guia completo para estabelecer conexões SSH seguras: autenticação por chave (Ed25519/RSA) e por usuário/senha. Cobre geração de par de chaves, configuração do servidor, SSH config file, tunneling, SCP/SFTP e troubleshooting. Use quando: conectar a um servidor remoto, configurar acesso de um pipeline CI/CD, transferir arquivos ou diagnosticar falhas de conexão SSH."
-argument-hint: "Descreva o acesso necessário (ex: 'conectar no servidor 192.168.1.10 com chave Ed25519' ou 'acesso via usuário e senha para deploy no VPS')"
 user-invocable: true
 ---
 

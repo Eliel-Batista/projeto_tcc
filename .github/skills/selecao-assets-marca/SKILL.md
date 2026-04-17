@@ -1,7 +1,6 @@
 ---
 name: selecao-assets-marca
 description: "Seleciona logo, simbolo, icones e elementos EdgeSearch por contexto de uso (tema, fundo, tamanho e objetivo da interface). Use quando: escolher assets para header, sidebar, avatar, favicon, cards e dashboards."
-argument-hint: "Descreva o contexto (ex: header em tema escuro, card de metricas, favicon, avatar 1080x1080)"
 user-invocable: true
 ---
 

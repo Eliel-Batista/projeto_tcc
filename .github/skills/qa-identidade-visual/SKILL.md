@@ -1,7 +1,6 @@
 ---
 name: qa-identidade-visual
 description: "Executa validacao final da interface segundo as regras de identidade visual EdgeSearch, incluindo contraste, tipografia, escalas minimas e usos proibidos. Use quando: revisar PRs de frontend e aprovar entregas visuais."
-argument-hint: "Informe as telas/componentes a validar e o tema (claro/escuro)"
 user-invocable: true
 ---
 

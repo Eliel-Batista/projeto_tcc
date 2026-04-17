@@ -476,6 +476,23 @@ Ao criar um novo projeto Java, siga obrigatoriamente estas etapas:
    - Endpoints criados
    - Decisões arquiteturais importantes
 
+## Segurança de Dependências
+
+Antes de adicionar qualquer dependência Maven/Gradle:
+1. Execute a skill `security-lib-scan` para verificar CVEs conhecidos
+2. Priorize versões com suporte ativo (Spring Security, Hibernate, etc.)
+3. Execute `mvn dependency:tree` para verificar dependências transitivas problemáticas
+4. Nunca use versões afetadas pelo Log4Shell (log4j < 2.17.1) ou Spring4Shell (Spring < 5.3.18)
+
+## Context Bank
+
+Antes de iniciar qualquer implementação, leia `.edgesearch/context.md` (skill `project-context-bank`) para:
+- Respeitar o framework (Quarkus vs Spring Boot) já decidido
+- Não readotar dependências já rejeitadas
+- Verificar o estado atual das camadas (banco, endpoints já implementados)
+
+Ao finalizar, atualize o context bank com as decisões tomadas e próximos passos.
+
 ## Output Esperado
 
 Ao concluir uma demanda, forneça:
@@ -486,6 +503,8 @@ Ao concluir uma demanda, forneça:
 - ✅ README com instruções de execução
 - ✅ Lista de endpoints (se API REST)
 - ✅ Decisões de otimização aplicadas (ex: "usado MapStruct para evitar mapeamento manual")
+- ✅ `mvn dependency-check:check` executado — zero CVEs críticos (CVSS >= 7)
+- ✅ `.edgesearch/context.md` atualizado com decisões da sessão
 
 ## Referências de Otimização
 
