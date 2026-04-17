@@ -1,7 +1,6 @@
 ---
 name: scaffold-clean-arch
 description: "Gera a estrutura de pastas e arquivos base seguindo Clean Architecture (Robert C. Martin) adaptada à stack escolhida. Use quando: arquitetura foi definida e é hora de criar a estrutura física do projeto, qualquer linguagem (Node.js, Python, Java, Go)."
-argument-hint: "Informe a stack (ex: 'NestJS + TypeScript' ou 'FastAPI + Python')"
 user-invocable: true
 ---
 

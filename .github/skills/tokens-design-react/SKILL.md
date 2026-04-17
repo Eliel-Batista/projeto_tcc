@@ -1,7 +1,6 @@
 ---
 name: tokens-design-react
 description: "Implementa tokens de design EdgeSearch em React/Next.js com CSS variables e Tailwind, garantindo consistencia de cores, tipografia e escala visual. Use quando: configurar design system, tema global e padroes de componentes."
-argument-hint: "Informe stack (Next.js/Vite), se usa Tailwind e se precisa tema claro/escuro"
 user-invocable: true
 ---
 

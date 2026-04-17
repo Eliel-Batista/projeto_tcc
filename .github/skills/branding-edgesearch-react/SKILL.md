@@ -1,7 +1,6 @@
 ---
 name: branding-edgesearch-react
 description: "Aplica a identidade visual EdgeSearch em interfaces React/Next.js com consistencia de marca, legibilidade e boas praticas de composicao. Use quando: criar telas, componentes, layouts ou qualquer UI que use marca EdgeSearch."
-argument-hint: "Informe o contexto da tela (ex: dashboard, login, landing, area interna) e o tema (claro/escuro)"
 user-invocable: true
 ---
 
